@@ -1,0 +1,37 @@
+@startuml
+class CategoriaController {
+  +listar()
+  +guardar()
+  +editar()
+  +eliminar()
+}
+class ProductoController {
+  +listar()
+  +formulario()
+  +guardar()
+  +eliminar()
+}
+class CategoriaModel {
+  +obtenerTodas(): array
+  +obtenerPorId(id): array
+  +crear(nombre, descripcion): bool
+  +actualizar(id, ...): bool
+  +eliminar(id): bool
+}
+class ProductoModel {
+  +listarConCategoria(): array
+  +obtenerPorId(id): array
+  +crear(datos): bool
+  +actualizar(id, datos): bool
+  +eliminar(id): bool
+}
+class Database {
+  +conectar(): PDO
+}
+CategoriaController --> CategoriaModel
+ProductoController --> ProductoModel
+ProductoController --> CategoriaModel : carga select
+CategoriaModel --> Database
+ProductoModel --> Database
+Categoria "1" -- "0..*" Producto : pertenece a
+@enduml

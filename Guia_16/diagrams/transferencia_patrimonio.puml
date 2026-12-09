@@ -1,0 +1,20 @@
+@startuml
+entity categorias_bienes {
+  * id : INT <<PK>>
+  --
+  nombre : VARCHAR(100)
+  descripcion : TEXT
+  estado : TINYINT
+}
+entity bienes {
+  * id : INT <<PK>>
+  --
+  categoria_id : INT <<FK>>
+  codigo : VARCHAR(50)
+  nombre : VARCHAR(150)
+  ubicacion : VARCHAR(150)
+  estado : VARCHAR(30)
+  responsable : VARCHAR(150)
+}
+categorias_bienes ||--o{ bienes : clasifica
+@enduml

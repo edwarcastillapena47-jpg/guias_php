@@ -1,0 +1,22 @@
+@startuml
+entity categorias {
+  * id : INT <<PK>>
+  --
+  nombre : VARCHAR(100) <<UNIQUE>>
+  descripcion : TEXT
+  estado : TINYINT
+  created_at : TIMESTAMP
+}
+entity productos {
+  * id : INT <<PK>>
+  --
+  categoria_id : INT <<FK>>
+  codigo : VARCHAR(50) <<UNIQUE>>
+  nombre : VARCHAR(150)
+  precio : DECIMAL(10,2)
+  stock : INT
+  estado : TINYINT
+  created_at : TIMESTAMP
+}
+categorias ||--o{ productos : categoria_id
+@enduml
