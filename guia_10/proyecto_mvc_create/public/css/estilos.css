@@ -1,0 +1,17 @@
+body { font-family: system-ui, sans-serif; margin: 0; background: #f4f6f4; color: #222; }
+header { background: #39a900; color: #fff; padding: 1rem 2rem; }
+.navegacion-principal { background: #00304d; }
+.navegacion-principal ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 1rem; }
+.navegacion-principal a { color: #fff; display: block; padding: .8rem 1rem; text-decoration: none; }
+.navegacion-principal a:hover { background: #39a900; }
+.contenedor-principal { max-width: 720px; margin: 2rem auto; padding: 0 1rem; min-height: 50vh; }
+.contenido-modulo { background: #fff; padding: 1.5rem; border-radius: 8px; box-shadow: 0 1px 4px #0002; }
+.error h2 { color: #b00020; }
+form div { margin-bottom: 1rem; }
+label { display: block; font-weight: 600; }
+input, textarea { width: 100%; padding: .5rem; box-sizing: border-box; }
+button, .btn { background: #39a900; color: #fff; border: 0; padding: .6rem 1.2rem; border-radius: 4px; cursor: pointer; }
+.alerta { padding: .8rem; border-radius: 4px; margin-top: 1rem; }
+.alerta.ok { background: #e3f6d8; color: #1d5c00; }
+.alerta.error { background: #fde4e4; color: #8a0000; }
+footer { text-align: center; padding: 1rem; color: #555; }

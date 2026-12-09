@@ -1,0 +1,42 @@
+@startuml
+title Diagrama de Clases (Herencia y Responsabilidades en Persistencia)
+package "Controllers" {
+  class FormularioController {
+    + cargarPlantilla(): void
+    + traerPaginaController(): void
+    + procesarPeticion(): void
+    + {static} registrarUsuarioController(): void
+  }
+}
+package "Config & Database" {
+  class Conexion {
+    - host: string
+    - dbName: string
+    - user: string
+    - password: string
+    - charset: string
+    # conectar(): ?PDO
+  }
+}
+package "Models" {
+  class UsuarioModel {
+    - {static} TABLAS_PERMITIDAS: array
+    + {static} registrarUsuarioModel(tabla: string, datos: array): string
+  }
+  class Enlaces {
+    + {static} obtenerRutaModulo(enlace: string): string
+  }
+}
+package "Views" {
+  class PlantillaView <<V>> {
+    + renderizar(): void
+  }
+}
+Conexion <|-- UsuarioModel : hereda (extends)
+FormularioController ..> UsuarioModel : invoca métodos
+FormularioController ..> Enlaces : valida ruta
+FormularioController ..> PlantillaView : incluye vistas
+note top of Conexion : Clase base que encapsula la instancia PDO\ncon manejo de PDOException.
+note right of FormularioController : Captura $_POST, aplica filter_input(),\ncifra con password_hash() y aplica PRG.
+note right of UsuarioModel : Prepara INSERT INTO, bindParam() con\nPDO::PARAM_STR y retorna el estado.
+@enduml

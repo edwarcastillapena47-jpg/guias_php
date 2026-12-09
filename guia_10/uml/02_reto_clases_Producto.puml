@@ -1,0 +1,31 @@
+@startuml
+title Reto ADSO - Entidad Producto (CREATE)
+class Conexion {
+  - host: string
+  - dbName: string
+  - user: string
+  - password: string
+  - charset: string
+  # conectar(): ?PDO
+}
+class ProductoModel {
+  + {static} registrarProductoModel(datos: array): string
+}
+class FormularioController {
+  + procesarPeticion(): void
+  + {static} registrarProductoController(): void
+  + {static} mensajeEstado(): ?string
+}
+class Producto <<entidad / tabla productos>> {
+  - id: int
+  - codigo: string  {unique}
+  - nombre: string
+  - descripcion: string
+  - precio: decimal(10,2)
+  - stock: int
+  - fecha_registro: datetime
+}
+Conexion <|-- ProductoModel
+FormularioController ..> ProductoModel : invoca
+ProductoModel ..> Producto : INSERT INTO productos
+@enduml
