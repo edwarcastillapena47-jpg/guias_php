@@ -1,0 +1,29 @@
+@startuml
+actor Usuario
+participant "Vista login.php" as Vista
+participant "index.php" as Router
+participant "AuthController" as Auth
+participant "UsuarioModel" as Modelo
+database "MySQL" as DB
+participant "SessionGuard" as Guard
+
+Usuario -> Vista: Ingresa correo y contraseña
+Vista -> Router: POST action=login
+Router -> Auth: login()
+Auth -> Modelo: obtenerPorEmail(email)
+Modelo -> DB: SELECT ... WHERE email = :email
+DB --> Modelo: Usuario o false
+Modelo --> Auth: Registro
+alt Usuario existe y password_verify es válido
+  Auth -> Auth: session_start()
+  Auth -> Auth: session_regenerate_id(true)
+  Auth -> Auth: Guardar id, nombre, rol y is_logged
+  Auth --> Usuario: Redirect dashboard
+  Usuario -> Router: GET action=dashboard
+  Router -> Guard: verificar()
+  Guard --> Router: Sesión válida
+  Router --> Usuario: Mostrar dashboard
+else Credenciales inválidas
+  Auth --> Usuario: Redirect login con error
+end
+@enduml

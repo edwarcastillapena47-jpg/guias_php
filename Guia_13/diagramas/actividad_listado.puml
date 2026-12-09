@@ -1,0 +1,22 @@
+@startuml
+start
+:Usuario solicita listado;
+:FormularioController resuelve navegación;
+:UsuarioController::listar();
+:Invocar UsuarioModel;
+:Conectar mediante PDO;
+:Ejecutar SELECT preparado;
+:fetchAll(PDO::FETCH_ASSOC);
+if (¿Hay registros?) then (Sí)
+  :Retornar colección al controlador;
+  :Enviar colección a la vista;
+  :Recorrer con foreach;
+  :Escapar cada campo con htmlspecialchars;
+  :Renderizar tabla HTML;
+else (No)
+  :Retornar arreglo vacío;
+  :Mostrar "No hay usuarios registrados";
+endif
+:Enviar respuesta al navegador;
+stop
+@enduml
