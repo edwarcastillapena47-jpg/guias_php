@@ -1,0 +1,17 @@
+@startuml
+title Arquitectura MVC Productos y Proveedores
+actor Usuario
+package Vistas { [producto_form.php] [productos.php] [proveedores.php] }
+package Controladores { class ProductoController; class ProveedorController }
+package Modelos { class ProductoModel; class ProveedorModel; class Database }
+database MySQL
+Usuario --> [producto_form.php]
+[producto_form.php] --> ProductoController
+[productos.php] --> ProductoController
+[proveedores.php] --> ProveedorController
+ProductoController --> ProductoModel
+ProveedorController --> ProveedorModel
+ProductoModel --> Database
+ProveedorModel --> Database
+Database --> MySQL
+@enduml

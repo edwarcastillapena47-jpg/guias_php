@@ -1,0 +1,9 @@
+@startuml
+title Bienes y responsables - Sistema de Seguridad Patrimonial
+class Bien { +id:int; +codigo_patrimonial:string; +descripcion:string; +estado:string }
+class Funcionario { +id:int; +documento:string; +nombre:string; +cargo:string }
+class BienResponsable { +bien_id:int; +funcionario_id:int; +fecha_asignacion:datetime; +fecha_devolucion:datetime?; +observaciones:string }
+Bien "1" -- "0..*" BienResponsable
+Funcionario "1" -- "0..*" BienResponsable
+Bien "0..*" -- "0..*" Funcionario : historial de asignaciones
+@enduml

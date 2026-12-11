@@ -1,0 +1,1 @@
+<h2>Registrar proveedor</h2><form method="post" action="?r=proveedor_guardar"><label>NIT</label><input name="nit" required><label>Razón social</label><input name="razon_social" required><label>Teléfono</label><input name="telefono"><label>Correo</label><input type="email" name="email"><button class="btn">Guardar</button></form>

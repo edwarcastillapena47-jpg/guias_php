@@ -1,0 +1,9 @@
+@startuml
+title Diagrama de clases - Asociación N:M
+class Producto { +id:int; +codigo:string; +nombre:string; +precio:decimal; +stock:int }
+class Proveedor { +id:int; +nit:string; +razon_social:string }
+class ProductoProveedor { +producto_id:int; +proveedor_id:int; +created_at:datetime }
+Producto "1" -- "0..*" ProductoProveedor
+Proveedor "1" -- "0..*" ProductoProveedor
+Producto "0..*" -- "0..*" Proveedor : suministrado por
+@enduml
